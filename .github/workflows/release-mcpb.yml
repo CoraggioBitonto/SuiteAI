@@ -35,8 +35,6 @@ jobs:
         include:
           - os: macos-15          # Apple Silicon (M1, M2, M3, M4...)
             label: macos-apple-silicon
-          - os: macos-15-intel    # Mac con processore Intel
-            label: macos-intel
           - os: windows-latest    # Windows 10/11, 64 bit
             label: windows
     runs-on: ${{ matrix.os }}
@@ -104,7 +102,6 @@ jobs:
           Estensione di SuiteAI per Claude Desktop. Scaricate il file adatto al vostro computer:
 
           - **Mac con chip Apple (M1, M2, M3, M4...)**: `...-macos-apple-silicon.mcpb`
-          - **Mac con processore Intel**: `...-macos-intel.mcpb`
           - **Windows 10 o 11**: `...-windows.mcpb`
 
           Poi fate doppio clic sul file con Claude Desktop installato. Istruzioni complete in INSTALLA.md.

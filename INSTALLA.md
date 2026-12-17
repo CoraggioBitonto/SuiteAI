@@ -8,7 +8,7 @@ Non serve installare Python né altri programmi: basta Claude Desktop.
 
 ## Cosa serve
 
-- Un computer **Mac** (macOS recente, con chip Apple o Intel) oppure **Windows 10 o 11**.
+- Un computer **Mac con chip Apple** (M1, M2, M3, M4...) oppure **Windows 10 o 11**. I Mac con processore Intel non sono supportati.
 - L'app **Claude Desktop**, scaricabile da https://claude.ai/download, con il vostro account Claude.
 - Connessione a internet (per scaricare gli atti dal sito del Comune).
 - Qualche centinaio di MB liberi sul disco.
@@ -21,11 +21,10 @@ Scaricate **un solo** file, quello adatto al vostro computer:
 | Il vostro computer | File da scaricare |
 |---|---|
 | Mac con chip Apple (M1, M2, M3, M4...) | `suiteai-...-macos-apple-silicon.mcpb` |
-| Mac con processore Intel | `suiteai-...-macos-intel.mcpb` |
 | Windows 10 o 11 | `suiteai-...-windows.mcpb` |
 
 **Come capire che Mac avete:** menu Mela in alto a sinistra, "Informazioni su questo Mac".
-Se c'è scritto "Chip Apple M..." prendete Apple Silicon; se c'è scritto "Processore Intel" prendete Intel.
+Se c'è scritto "Chip Apple M..." prendete Apple Silicon; se c'è scritto "Processore Intel" il Mac non è supportato.
 
 ## 2. Installare
 
@@ -65,9 +64,6 @@ scegliete "Ulteriori informazioni" e poi "Esegui comunque".
 Chiudete del tutto Claude Desktop (anche dall'icona nella barra dei menu o nell'area di notifica) e riapritelo.
 Se non basta, rimuovete l'estensione da Impostazioni, Estensioni e reinstallatela.
 
-**Ho installato il file sbagliato (Mac Intel invece di Apple Silicon o viceversa).**
-Rimuovete l'estensione e installate il file corretto.
-
 ## Aggiornare
 
 Quando esce una nuova versione, scaricate il nuovo file `.mcpb` dalla pagina Releases e fate doppio clic:
@@ -91,7 +87,7 @@ Le domande e le risposte passano da Claude come in ogni altra chat.
 1. Aggiornate il numero di versione e fate il push su `main`.
 2. Create e pubblicate il tag: `git tag v0.1.0` e `git push origin v0.1.0`.
 3. Il workflow "Release Claude Desktop extension" esegue i test, costruisce i tre pacchetti
-   (Mac Apple Silicon, Mac Intel, Windows), li prova e li allega a una nuova Release.
+   (Mac Apple Silicon e Windows), li prova e li allega a una nuova Release.
 
 Per costruire un pacchetto in locale per il proprio computer:
 
