@@ -24,3 +24,23 @@ def test_results_are_ordered_by_real_date(tmp_path):
     add(archive, 3, "determinations", "31/12/2025")
     rows = archive.search(category="determinations", limit=10)
     assert [r["act_date"] for r in rows] == ["01/12/2026", "17/11/2026", "31/12/2025"]
+
+
+def test_data_dir_placeholder_falls_back_to_documents(monkeypatch, tmp_path, capsys):
+    from suiteai_mcp import storage
+    monkeypatch.setattr(storage.Path, "home", classmethod(lambda cls: tmp_path))
+    for value in ("${DOCUMENTS}/SuiteAI", "${user_config.data_dir}", "", "   "):
+        monkeypatch.setenv("SUITEAI_DATA_DIR", value)
+        assert storage.configured_data_dir() == tmp_path / "Documents" / "SuiteAI"
+    assert "not a usable path" in capsys.readouterr().err
+    root = storage.data_root()
+    assert root == (tmp_path / "Documents" / "SuiteAI").resolve()
+    assert (root / "documents").is_dir()
+
+
+def test_data_dir_explicit_and_unset(monkeypatch, tmp_path):
+    from suiteai_mcp import storage
+    monkeypatch.setenv("SUITEAI_DATA_DIR", str(tmp_path / "dati"))
+    assert storage.configured_data_dir() == tmp_path / "dati"
+    monkeypatch.delenv("SUITEAI_DATA_DIR")
+    assert storage.configured_data_dir() == storage.Path(".suiteai-data")

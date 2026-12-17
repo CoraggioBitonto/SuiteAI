@@ -4,12 +4,37 @@ import hashlib
 import json
 import os
 import sqlite3
+import sys
 from pathlib import Path
 from typing import Any
 
 
+def default_user_data_dir() -> Path:
+    """Documents/SuiteAI in the user's home, on macOS and Windows alike."""
+    return Path.home() / "Documents" / "SuiteAI"
+
+
+def configured_data_dir() -> Path:
+    """Folder from SUITEAI_DATA_DIR.
+
+    Unset: .suiteai-data in the working directory (development). Empty, or still holding an
+    unexpanded placeholder such as "${DOCUMENTS}/SuiteAI" (Claude Desktop passes some config
+    values through unchanged): the user's Documents/SuiteAI, with a note on stderr.
+    """
+    value = os.getenv("SUITEAI_DATA_DIR")
+    if value is None:
+        return Path(".suiteai-data")
+    value = value.strip()
+    if not value or "${" in value:
+        fallback = default_user_data_dir()
+        print(f"SuiteAI: data folder {value!r} is not a usable path, using {fallback}",
+              file=sys.stderr)
+        return fallback
+    return Path(value).expanduser()
+
+
 def data_root() -> Path:
-    root = Path(os.getenv("SUITEAI_DATA_DIR", ".suiteai-data")).resolve()
+    root = configured_data_dir().resolve()
     root.mkdir(parents=True, exist_ok=True)
     (root / "documents").mkdir(exist_ok=True)
     return root

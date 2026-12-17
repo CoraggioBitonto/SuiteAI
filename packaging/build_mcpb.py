@@ -99,9 +99,9 @@ def manifest(version: str, label: str) -> dict:
                 "type": "directory",
                 "title": "Cartella dei dati",
                 "description": "Dove SuiteAI salva gli atti scaricati (PDF) e il suo indice. "
-                               "Servono alcune centinaia di MB.",
-                "required": True,
-                "default": "${DOCUMENTS}/SuiteAI",
+                               "Servono alcune centinaia di MB. Se la lasciate vuota: "
+                               "Documenti/SuiteAI.",
+                "required": False,
             }
         },
         "tools": tool_list(),

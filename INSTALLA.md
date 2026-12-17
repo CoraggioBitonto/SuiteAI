@@ -33,8 +33,9 @@ Se c'è scritto "Chip Apple M..." prendete Apple Silicon; se c'è scritto "Proce
    oppure in Claude: Impostazioni, Estensioni, Impostazioni avanzate, "Installa estensione..." e scegliete il file).
 3. Si apre una finestra con il nome "SuiteAI - Atti del Comune di Bitonto" e l'elenco degli strumenti.
    Premete **Installa**.
-4. Vi viene chiesta la **Cartella dei dati**: lasciate quella proposta (`Documenti/SuiteAI`)
-   oppure sceglietene un'altra. Lì finiranno i PDF degli atti scaricati.
+4. Vi viene chiesta la **Cartella dei dati**, dove finiranno i PDF degli atti scaricati.
+   Potete sceglierne una con il pulsante oppure lasciare il campo vuoto: in quel caso SuiteAI
+   usa `Documenti/SuiteAI`.
 5. Controllate che l'estensione risulti **attiva** in Impostazioni, Estensioni.
 
 ## 3. Usarlo
