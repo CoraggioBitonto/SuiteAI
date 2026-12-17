@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local SuiteAI document archive and SQLite index
+.suiteai-data/
+
+# Retired implementation; new code lives under src/
+archive/
+
+.DS_Store

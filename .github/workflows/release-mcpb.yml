@@ -1,0 +1,112 @@
+name: Release Claude Desktop extension
+
+# Push a version tag (for example: git tag v0.1.0 && git push origin v0.1.0)
+# to build one .mcpb per platform and attach them to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version for a test build (no release is created)"
+        required: false
+        default: "0.0.0-test"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15          # Apple Silicon (M1, M2, M3, M4...)
+            label: macos-apple-silicon
+          - os: macos-15-intel    # Mac con processore Intel
+            label: macos-intel
+          - os: windows-latest    # Windows 10/11, 64 bit
+            label: windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install build tools
+        run: |
+          pip install -r requirements.txt pyinstaller
+          npm install -g @anthropic-ai/mcpb
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; else v="${{ github.event.inputs.version }}"; fi
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+      - name: Build .mcpb
+        run: python packaging/build_mcpb.py --version ${{ steps.version.outputs.value }} --label ${{ matrix.label }}
+      - name: Smoke test (stdio, health tool)
+        shell: bash
+        env:
+          SUITEAI_DATA_DIR: ${{ runner.temp }}/suiteai-data
+        run: |
+          exe=build/mcpb/bundle/server/suiteai
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          out=$( { printf '%s\n%s\n' \
+              '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+              '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+            sleep 2
+            echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"health","arguments":{}}}'
+            sleep 5; } | "$exe" --stdio )
+          echo "$out" | tail -c 600
+          echo "$out" | grep -q '"status' || { echo "Smoke test failed"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suiteai-${{ matrix.label }}
+          path: dist/*.mcpb
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls -la dist
+          cat > notes.md <<'NOTES'
+          Estensione di SuiteAI per Claude Desktop. Scaricate il file adatto al vostro computer:
+
+          - **Mac con chip Apple (M1, M2, M3, M4...)**: `...-macos-apple-silicon.mcpb`
+          - **Mac con processore Intel**: `...-macos-intel.mcpb`
+          - **Windows 10 o 11**: `...-windows.mcpb`
+
+          Poi fate doppio clic sul file con Claude Desktop installato. Istruzioni complete in INSTALLA.md.
+          NOTES
+          gh release create "$TAG" dist/*.mcpb --repo "$REPO" --title "SuiteAI $TAG" --notes-file notes.md

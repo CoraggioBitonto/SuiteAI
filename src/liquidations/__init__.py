@@ -1,0 +1,24 @@
+from suiteai_mcp.compat import Server as FastMCP
+from suiteai_mcp.runtime import archive, sync
+from suiteai_mcp.analysis import analyze
+
+
+def register(server: FastMCP) -> None:
+    @server.tool()
+    def liquidations_status() -> dict[str, str]:
+        """Describe the liquidations transparency module."""
+        return {"module": "liquidations", "source": "Comune di Bitonto - archivio atti"}
+
+    @server.tool()
+    def liquidations_search(query: str = "liquidazione", limit: int = 20) -> dict[str, object]:
+        """Synchronize and search acts related to liquidations."""
+        sync_result = sync.ensure(["determinations"])
+        rows = archive.search(query, category="determinations", limit=limit)
+        results = [analyze(row) for row in rows]
+        return {"sync": sync_result, "results": results, "count": len(results),
+                "coverage": "Bounded search; classification is provisional and includes non-confirmed matches."}
+
+    @server.tool()
+    def liquidations_analyze(document_id: int) -> dict:
+        """Classify an indexed act and distinguish future liquidation from operative candidates."""
+        return analyze(archive.get(document_id))
