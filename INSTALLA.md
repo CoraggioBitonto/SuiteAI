@@ -96,3 +96,11 @@ Per costruire un pacchetto in locale per il proprio computer:
     python packaging/build_mcpb.py --version 0.1.0
 
 Il file esce nella cartella `dist/`.
+
+
+## Avvertenza
+
+SuiteAI è fornito "così com'è", senza garanzie di alcun tipo, secondo la licenza MIT (file [LICENSE](LICENSE)).
+I risultati sono estrazioni automatiche da atti pubblici del Comune di Bitonto: possono contenere errori
+o omissioni e vanno sempre verificati sul documento originale. Non costituiscono accuse, pareri legali
+né valutazioni su persone, enti o atti. Gli autori non rispondono dell'uso che se ne fa.
