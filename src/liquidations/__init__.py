@@ -10,10 +10,10 @@ def register(server: FastMCP) -> None:
         return {"module": "liquidations", "source": "Comune di Bitonto - archivio atti"}
 
     @server.tool()
-    def liquidations_search(query: str = "liquidazione", limit: int = 20) -> dict[str, object]:
-        """Synchronize and search acts related to liquidations."""
-        sync_result = sync.ensure(["determinations"])
-        rows = archive.search(query, category="determinations", limit=limit)
+    def liquidations_search(query: str = "", limit: int = 20) -> dict[str, object]:
+        """Synchronize and search the acts of liquidation (their own register, distinct from determinations)."""
+        sync_result = sync.ensure(["liquidations"])
+        rows = archive.search(query, category="liquidations", limit=limit)
         results = [analyze(row) for row in rows]
         return {"sync": sync_result, "results": results, "count": len(results),
                 "coverage": "Bounded search; classification is provisional and includes non-confirmed matches."}

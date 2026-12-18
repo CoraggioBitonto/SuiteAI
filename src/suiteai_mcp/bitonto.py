@@ -17,6 +17,8 @@ ARCHIVE = "/web/trasparenza/storico-atti"  # "Archivio Atti": every act, also af
 PORTLET = "jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet"
 CATEGORIES = {
     "determinations": ("1452890704", "DETERMINAZIONI DAL 02-01-2025"),
+    # Registro distinto dalle determine: numeri propri (es. 2026: determina 1345, liquidazione 1724).
+    "liquidations": ("1452890709", "LIQUIDAZIONI DAL 02-01-2025"),
     "council_deliberations": ("1182551", "DELIBERA DI CONSIGLIO"),
     "executive_deliberations": ("1182545", "DELIBERA DI GIUNTA"),
 }

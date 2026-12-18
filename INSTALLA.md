@@ -15,13 +15,18 @@ Non serve installare Python né altri programmi: basta Claude Desktop.
 
 ## 1. Scaricare il file giusto
 
-Andate nella pagina **Releases** del repository SuiteAI su GitHub e aprite l'ultima versione.
-Scaricate **un solo** file, quello adatto al vostro computer:
+Scaricate **un solo** file, quello adatto al vostro computer. Versione attuale: 0.1.5.
 
-| Il vostro computer | File da scaricare |
+| Il vostro computer | Download diretto |
 |---|---|
-| Mac con chip Apple (M1, M2, M3, M4...) | `suiteai-...-macos-apple-silicon.mcpb` |
-| Windows 10 o 11 | `suiteai-...-windows.mcpb` |
+| Mac con chip Apple (M1, M2, M3, M4...) | [suiteai-0.1.5-macos-apple-silicon.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.5/suiteai-0.1.5-macos-apple-silicon.mcpb) (circa 71 MB) |
+| Windows 10 o 11 | [suiteai-0.1.5-windows.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.5/suiteai-0.1.5-windows.mcpb) (circa 43 MB) |
+
+Altri link utili:
+
+- Ultima versione disponibile (se nel frattempo ne è uscita una più recente): https://github.com/CoraggioBitonto/SuiteAI/releases/latest
+- Elenco di tutte le versioni: https://github.com/CoraggioBitonto/SuiteAI/releases
+- Codice sorgente: https://github.com/CoraggioBitonto/SuiteAI
 
 **Come capire che Mac avete:** menu Mela in alto a sinistra, "Informazioni su questo Mac".
 Se c'è scritto "Chip Apple M..." prendete Apple Silicon; se c'è scritto "Processore Intel" il Mac non è supportato.
@@ -67,7 +72,7 @@ Se non basta, rimuovete l'estensione da Impostazioni, Estensioni e reinstallatel
 
 ## Aggiornare
 
-Quando esce una nuova versione, scaricate il nuovo file `.mcpb` dalla pagina Releases e fate doppio clic:
+Quando esce una nuova versione, scaricate il nuovo file `.mcpb` da https://github.com/CoraggioBitonto/SuiteAI/releases/latest e fate doppio clic:
 Claude Desktop sostituisce la versione precedente. Gli atti già scaricati restano nella cartella dei dati.
 
 ## Disinstallare
@@ -87,7 +92,7 @@ Le domande e le risposte passano da Claude come in ogni altra chat.
 
 1. Aggiornate il numero di versione e fate il push su `main`.
 2. Create e pubblicate il tag: `git tag v0.1.0` e `git push origin v0.1.0`.
-3. Il workflow "Release Claude Desktop extension" esegue i test, costruisce i tre pacchetti
+3. Il workflow "Release Claude Desktop extension" esegue i test, costruisce i pacchetti
    (Mac Apple Silicon e Windows), li prova e li allega a una nuova Release.
 
 Per costruire un pacchetto in locale per il proprio computer:
