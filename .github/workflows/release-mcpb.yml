@@ -38,6 +38,10 @@ jobs:
           - os: windows-latest    # Windows 10/11, 64 bit
             label: windows
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write      # firma Sigstore delle attestazioni
+      attestations: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -74,6 +78,10 @@ jobs:
             sleep 5; } | "$exe" --stdio )
           echo "$out" | tail -c 600
           echo "$out" | grep -q '"status' || { echo "Smoke test failed"; exit 1; }
+      - name: Attestazione di provenienza (firma verificabile)
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*.mcpb
       - uses: actions/upload-artifact@v7
         with:
           name: suiteai-${{ matrix.label }}
@@ -98,6 +106,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           ls -la dist
+          (cd dist && sha256sum *.mcpb > SHA256SUMS.txt && cat SHA256SUMS.txt)
           cat > notes.md <<'NOTES'
           Estensione di SuiteAI per Claude Desktop. Scaricate il file adatto al vostro computer:
 
@@ -105,5 +114,10 @@ jobs:
           - **Windows 10 o 11**: `...-windows.mcpb`
 
           Poi fate doppio clic sul file con Claude Desktop installato. Istruzioni complete in INSTALLA.md.
+
+          **Verifica:** i file sono costruiti da GitHub Actions in questo repository e firmati con
+          un'attestazione di provenienza. `SHA256SUMS.txt` contiene l'impronta di ogni file.
+          Per controllare: `gh attestation verify NOMEFILE.mcpb --repo CoraggioBitonto/SuiteAI`
+          (vedi la sezione "Verificare il file" di INSTALLA.md).
           NOTES
-          gh release create "$TAG" dist/*.mcpb --repo "$REPO" --title "SuiteAI $TAG" --notes-file notes.md
+          gh release create "$TAG" dist/*.mcpb dist/SHA256SUMS.txt --repo "$REPO" --title "SuiteAI $TAG" --notes-file notes.md

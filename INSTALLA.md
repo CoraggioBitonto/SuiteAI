@@ -15,12 +15,12 @@ Non serve installare Python né altri programmi: basta Claude Desktop.
 
 ## 1. Scaricare il file giusto
 
-Scaricate **un solo** file, quello adatto al vostro computer. Versione attuale: 0.1.5.
+Scaricate **un solo** file, quello adatto al vostro computer. Versione attuale: 0.1.7.
 
 | Il vostro computer | Download diretto |
 |---|---|
-| Mac con chip Apple (M1, M2, M3, M4...) | [suiteai-0.1.5-macos-apple-silicon.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.5/suiteai-0.1.5-macos-apple-silicon.mcpb) (circa 71 MB) |
-| Windows 10 o 11 | [suiteai-0.1.5-windows.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.5/suiteai-0.1.5-windows.mcpb) (circa 43 MB) |
+| Mac con chip Apple (M1, M2, M3, M4...) | [suiteai-0.1.7-macos-apple-silicon.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.7/suiteai-0.1.7-macos-apple-silicon.mcpb) (circa 71 MB) |
+| Windows 10 o 11 | [suiteai-0.1.7-windows.mcpb](https://github.com/CoraggioBitonto/SuiteAI/releases/download/v0.1.7/suiteai-0.1.7-windows.mcpb) (circa 43 MB) |
 
 Altri link utili:
 
@@ -30,6 +30,27 @@ Altri link utili:
 
 **Come capire che Mac avete:** menu Mela in alto a sinistra, "Informazioni su questo Mac".
 Se c'è scritto "Chip Apple M..." prendete Apple Silicon; se c'è scritto "Processore Intel" il Mac non è supportato.
+
+## Verificare il file
+
+Ogni pacchetto è costruito da GitHub Actions direttamente dal codice di questo repository e porta una
+firma di provenienza (attestazione GitHub, registrata in modo pubblico). Scaricate i file solo dalla
+pagina delle Release di CoraggioBitonto/SuiteAI.
+
+**Controllo semplice (impronta SHA-256).** Nella Release c'è il file `SHA256SUMS.txt` con l'impronta
+di ogni pacchetto. Calcolate quella del file scaricato e confrontatela:
+
+- Mac (app Terminale): `shasum -a 256 ~/Downloads/suiteai-0.1.7-macos-apple-silicon.mcpb`
+- Windows (Prompt dei comandi): `certutil -hashfile %USERPROFILE%\Downloads\suiteai-0.1.7-windows.mcpb SHA256`
+
+Le due sequenze di lettere e numeri devono essere identiche.
+
+**Controllo completo (firma).** Con la riga di comando di GitHub (`gh`, https://cli.github.com) e un account GitHub:
+
+    gh attestation verify suiteai-0.1.7-windows.mcpb --repo CoraggioBitonto/SuiteAI
+
+Se il file è stato costruito da questo repository la risposta è "Verification succeeded".
+Se il file è stato modificato, o viene da altrove, la verifica fallisce: non installatelo.
 
 ## 2. Installare
 
